@@ -38,7 +38,7 @@ public class Tetris extends JPanel {
     public static final int GAMEOVER = 2;
 
     //声明游戏状态
-    private int game_state = 2;
+    private int game_state = PLAYING;
 
     //声明游戏状态显示
     String[] show_state = {"P[暂停]","C[继续]","S[重来]"};
@@ -108,6 +108,7 @@ public class Tetris extends JPanel {
                         if (game_state == PLAYING){
                             game_state = PAUSE;
                         }
+                        repaint();
                     }//暂停
                     case KeyEvent.VK_C -> {
                         if (game_state == PAUSE){
@@ -132,13 +133,13 @@ public class Tetris extends JPanel {
 
         //判断游戏状态
         while (true){
-            if(game_state == PLAYING){
-                try {
-                    Thread.sleep(500);
-                } catch (InterruptedException e) {
-                    throw new RuntimeException(e);
-                }
+            try {
+                Thread.sleep(500);
+            } catch (InterruptedException e) {
+                throw new RuntimeException(e);
+            }
 
+            if(game_state == PLAYING){
                 //能否下落
                 if(canDrop()){
                     currentOne.softDrop();
