@@ -9,6 +9,7 @@ import java.awt.event.KeyListener;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
+import java.util.Arrays;
 
 public class Tetris extends JPanel {
     //声明正在下落的四方格
@@ -241,8 +242,14 @@ public class Tetris extends JPanel {
     //消行方法
     public void destroyLine(){
         int lines = 0;
-        for (Cell cell : currentOne.cells){
-            int row = cell.getRow();
+        int[] rows = new int[4];
+        Cell[] cells = currentOne.cells;
+        for (int i = 0; i < 4; i++) {
+            rows[i] = cells[i].getRow();
+        }
+        //排顺序使其从小到大检查，不会漏消行
+        Arrays.sort(rows);
+        for (int row : rows){
             //判断当前行是否已满
             if(isFullLine(row)){
                 lines++;
